@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParloItaliano – Nauka języka włoskiego</title>
+  <style>
+    /* ==========================================
+       ZMIENNE KOLORÓW – MOTYW JASNY I CIEMNY
+    ========================================== */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --text: #18202c;
+      --text-muted: #5a6778;
+      --border: #d8e0ea;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --primary-soft: #e6f4f2;
+      --success: #15803d;
+      --success-bg: #eaf8ee;
+      --warning: #b45309;
+      --warning-bg: #fef4e6;
+      --error: #b91c1c;
+      --error-bg: #fdecec;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #171e2a;
+      --surface-alt: #202a3b;
+      --text: #edf2f7;
+      --text-muted: #9aa7b8;
+      --border: #2a364a;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-soft: #132f2c;
+      --success: #4ade80;
+      --success-bg: #112a1c;
+      --warning: #fbbf24;
+      --warning-bg: #2e220f;
+      --error: #f87171;
+      --error-bg: #2f1416;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* NAGŁÓWEK */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+    }
+
+    [data-theme="dark"] .brand-mark {
+      color: #0b1615;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .badge.online .badge-dot { background: var(--success); }
+    .badge.offline .badge-dot { background: var(--warning); }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover {
+      background: var(--surface-alt);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1615;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* STATYSTYKI I PASEK POSTĘPU */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    /* KARTA ZADANIA */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag-muted {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .hint-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* OPCJE ABCD */
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .option-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* POLE TEKSTOWE */
+    .input-wrap {
+      margin-bottom: 20px;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 1rem;
+      font-family: inherit;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .answer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .accent-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .accent-bar span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .accent-btn {
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+    }
+
+    /* AKCJE */
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* INFORMACJA ZWROTNA */
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+
+    .feedback.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .feedback.partial {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    .feedback.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .feedback.correct .feedback-title { color: var(--success); }
+    .feedback.partial .feedback-title { color: var(--warning); }
+    .feedback.wrong .feedback-title { color: var(--error); }
+
+    .feedback p {
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .shortcut-tip {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">IT</div>
+        <div>
+          <h1>ParloItaliano</h1>
+          <span>Trener języka włoskiego (A1–B2)</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="sourceBadge" class="badge offline" title="Aktualne źródło zadań">
+          <span class="badge-dot"></span>
+          <span id="sourceText">Bank lokalny (18 zadań)</span>
+        </div>
+        <button id="apiBtn" type="button" title="Pobierz nowe zadanie z MyMemory API">Nowe z API</button>
+        <button id="themeBtn" type="button" aria-label="Przełącz motyw">Ciemny motyw</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-box">
+        <span class="stat-label">Punkty</span>
+        <span id="scoreVal" class="stat-val">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Seria</span>
+        <span id="streakVal" class="stat-val">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Zadanie</span>
+        <span id="counterVal" class="stat-val">1 / 18</span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Postęp sesji">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <main class="card">
+      <div class="meta-row">
+        <div class="tags">
+          <span id="levelTag" class="tag">A1</span>
+          <span id="categoryTag" class="tag tag-muted">Kategoria</span>
+          <span id="typeTag" class="tag tag-muted">Typ</span>
+        </div>
+        <button id="shuffleBtn" type="button" title="Wymieszaj kolejność i zacznij od nowa">Od nowa</button>
+      </div>
+
+      <div id="questionText" class="question-text">Ładowanie zadania...</div>
+      <div id="hintText" class="hint-text"></div>
+
+      <div id="optionsContainer" class="options"></div>
+
+      <div id="inputContainer" class="input-wrap" style="display: none;">
+        <input id="answerInput" class="answer-input" type="text" placeholder="Wpisz odpowiedź po włosku..." autocomplete="off" />
+        <div class="accent-bar">
+          <span>Włoskie akcenty:</span>
+          <button type="button" class="accent-btn" data-char="à">à</button>
+          <button type="button" class="accent-btn" data-char="è">è</button>
+          <button type="button" class="accent-btn" data-char="é">é</button>
+          <button type="button" class="accent-btn" data-char="ì">ì</button>
+          <button type="button" class="accent-btn" data-char="ò">ò</button>
+          <button type="button" class="accent-btn" data-char="ù">ù</button>
+          <button type="button" class="accent-btn" data-char="'">'</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="checkBtn" type="button" class="btn-primary">Sprawdź odpowiedź</button>
+        <button id="retryBtn" type="button" style="display: none;">Spróbuj ponownie</button>
+        <button id="nextBtn" type="button" style="display: none;">Następne zadanie →</button>
+      </div>
+
+      <div id="feedback" class="feedback" role="status">
+        <div id="feedbackTitle" class="feedback-title"></div>
+        <p id="feedbackBody"></p>
+        <p id="feedbackRule"></p>
+      </div>
+    </main>
+
+    <div class="shortcut-tip">
+      Skróty klawiszowe: <strong>A–D</strong> wybór opcji · <strong>Enter</strong> sprawdź / następne zadanie
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==========================================
+         1. MOTYW JASNY / CIEMNY (uruchamiany jako pierwszy)
+      ========================================== */
+      const themeBtn = document.getElementById("themeBtn");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "Jasny motyw" : "Ciemny motyw";
+        try {
+          localStorage.setItem("parlo_theme", theme);
+        } catch (e) {
+          // Ignorujemy błąd zapisu w trybie prywatnym
+        }
+      }
+
+      const savedTheme = (function () {
+        try { return localStorage.getItem("parlo_theme"); } catch (e) { return null; }
+      })();
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      themeBtn.addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* ==========================================
+         2. WBUDOWANY BANK 18 ZADAŃ (A1–B2)
+      ========================================== */
+      const BASE_QUESTIONS = [
+        {
+          id: 1,
+          level: "A1",
+          category: "Rodzajniki",
+          type: "mcq",
+          question: "Wybierz poprawny rodzajnik: «___ studente studia italiano.»",
+          hint: "Zwróć uwagę na literę „s” + spółgłoskę na początku słowa.",
+          options: ["il", "lo", "la", "l'"],
+          answer: "lo",
+          rule: "Przed rzeczownikami rodzaju męskiego zaczynającymi się od s + spółgłoska (np. studente, sport), z, gn, ps, x, y używamy rodzajnika «lo», a nie «il». Przykład: lo zaino (plecak)."
+        },
+        {
+          id: 2,
+          level: "A1",
+          category: "Rodzajniki",
+          type: "mcq",
+          question: "Która forma oznacza „przyjaciółkę” (rodzaj żeński)?",
+          hint: "Pamiętaj o apostrofie przed samogłoską.",
+          options: ["un amica", "una amica", "un'amica", "un'amico"],
+          answer: "un'amica",
+          rule: "Rodzajnik nieokreślony żeński «una» przed samogłoską skraca się i zawsze dostaje apostrof: «un'amica». W rodzaju męskim apostrofu NIE stawiamy: «un amico»."
+        },
+        {
+          id: 3,
+          level: "A1",
+          category: "Czasownik essere",
+          type: "fill",
+          question: "Uzupełnij lukę odpowiednią formą czasownika essere (on/ona jest): «Marco ___ italiano.»",
+          hint: "Pamiętaj o właściwym akcencie!",
+          answer: "è",
+          accentSensitive: true,
+          rule: "«è» (z akcentem) oznacza „jest”, natomiast «e» (bez akcentu) to spójnik „i”. Przykład: Marco è alto e simpatico."
+        },
+        {
+          id: 4,
+          level: "A1",
+          category: "Czasownik avere",
+          type: "mcq",
+          question: "Jak powiesz poprawnie „Oni mają dwa psy”?",
+          hint: "Uważaj na nieme «h».",
+          options: ["Anno due cani.", "Hanno due cani.", "Hano due cani.", "Avete due cani."],
+          answer: "Hanno due cani.",
+          rule: "«hanno» to 3. osoba liczby mnogiej czasownika avere (mają). Słowo «anno» bez «h» oznacza „rok”."
+        },
+        {
+          id: 5,
+          level: "A1",
+          category: "Liczba mnoga",
+          type: "fill",
+          question: "Podaj liczbę mnogą rzeczownika z rodzajnikiem: «la città» → «___»",
+          hint: "Rzeczowniki zakończone na akcentowaną samogłoskę nie zmieniają formy.",
+          answer: "le città",
+          accentSensitive: true,
+          rule: "W rzeczownikach zakończonych na akcentowaną samogłoskę (la città, il caffè) w liczbie mnogiej zmienia się tylko rodzajnik: «le città», «i caffè»."
+        },
+        {
+          id: 6,
+          level: "A1",
+          category: "Tłumaczenie",
+          type: "translate",
+          question: "Przetłumacz na włoski: «Dziękuję bardzo»",
+          hint: "Dwa krótkie, podstawowe słowa.",
+          answer: "grazie mille",
+          accepted: ["grazie tante", "molte grazie"],
+          rule: "Najpopularniejsze formy to «grazie mille» (dosł. tysiąc dziękuję), «molte grazie» albo «grazie tante»."
+        },
+        {
+          id: 7,
+          level: "A2",
+          category: "Przyimki",
+          type: "mcq",
+          question: "Uzupełnij: «Domani vado ___ Roma.»",
+          hint: "Kierunek do miasta vs. do kraju.",
+          options: ["in", "a", "da", "su"],
+          answer: "a",
+          rule: "Przed nazwami miast używamy przyimka «a» (vado a Roma, a Milano). Przed nazwami krajów i regionów używamy «in» (vado in Italia, in Polonia)."
+        },
+        {
+          id: 8,
+          level: "A2",
+          category: "Przyimki",
+          type: "fill",
+          question: "Uzupełnij przyimkiem (kraj): «Abito ___ Polonia.»",
+          hint: "Nazwa państwa wymaga innego przyimka niż miasto.",
+          answer: "in",
+          rule: "Dla krajów i kontynentów używamy «in»: abito in Polonia, vivo in Europa."
+        },
+        {
+          id: 9,
+          level: "A2",
+          category: "Czasowniki zwrotne",
+          type: "mcq",
+          question: "Jak powiesz „Nazywam się Anna”?",
+          hint: "Czasownik zwrotny chiamarsi.",
+          options: ["Mi chiamo Anna.", "Ti chiamo Anna.", "Si chiamo Anna.", "Chiamo mi Anna."],
+          answer: "Mi chiamo Anna.",
+          rule: "Zaimki zwrotne to: mi, ti, si, ci, vi, si. W czasie teraźniejszym stawiamy je przed odmienionym czasownikiem: «mi chiamo»."
+        },
+        {
+          id: 10,
+          level: "A2",
+          category: "Passato Prossimo",
+          type: "mcq",
+          question: "Wybierz poprawną formę w czasie przeszłym (mówi kobieta): «Ieri ___ al cinema.»",
+          hint: "Andare jest czasownikiem ruchu i uzgadnia końcówkę.",
+          options: ["ho andato", "sono andato", "sono andata", "ho andata"],
+          answer: "sono andata",
+          rule: "Czasowniki ruchu (np. andare, venire, partire) łączą się z «essere», a imiesłów uzgadnia się z płcią i liczbą podmiotu: «sono andata» (kobieta), «sono andato» (mężczyzna)."
+        },
+        {
+          id: 11,
+          level: "A2",
+          category: "Przyimki ściągnięte",
+          type: "fill",
+          question: "Połącz przyimek i rodzajnik (di + il): «Il libro ___ professore è sul tavolo.»",
+          hint: "W języku włoskim «di + il» zlewa się w jedno słowo.",
+          answer: "del",
+          rule: "Przyimek «di» z rodzajnikiem «il» tworzy formę ściągniętą «del». Pozostałe przykłady: di + la = della, in + la = nella, a + il = al."
+        },
+        {
+          id: 12,
+          level: "A2",
+          category: "Tłumaczenie",
+          type: "translate",
+          question: "Przetłumacz na włoski: «Poproszę jedną kawę»",
+          hint: "Możesz użyć «un caffè, per favore».",
+          answer: "un caffè, per favore",
+          accepted: ["un caffè per favore", "vorrei un caffè"],
+          accentSensitive: true,
+          rule: "Słowo «caffè» zawsze kończy się akcentowanym «è». Uprzejma prośba to «per favore» lub tryb warunkowy «vorrei» (chciałbym/chciałabym)."
+        },
+        {
+          id: 13,
+          level: "B1",
+          category: "Przyimki ściągnięte",
+          type: "mcq",
+          question: "Uzupełnij (in + la): «Le chiavi sono ___ borsa.»",
+          hint: "Klucze są w torebce (rodzaj żeński).",
+          options: ["in la", "nella", "alla", "dalla"],
+          answer: "nella",
+          rule: "Połączenie przyimka «in» z rodzajnikiem «la» daje «nella». Nie zostawiamy rozdzielonej formy «in la»."
+        },
+        {
+          id: 14,
+          level: "B1",
+          category: "Fałszywi przyjaciele",
+          type: "mcq",
+          question: "Co oznacza włoskie zdanie «Fa molto caldo oggi»?",
+          hint: "Uważaj na słowo «caldo» – to klasyczny false friend!",
+          options: [
+            "Dziś jest bardzo zimno.",
+            "Dziś jest bardzo gorąco.",
+            "Dziś mocno pada.",
+            "Dziś jest bardzo pochmurno."
+          ],
+          answer: "Dziś jest bardzo gorąco.",
+          rule: "Włoskie «caldo» oznacza „ciepły / gorący”, a nie „chłodny”. „Zimno” po włosku to «freddo»."
+        },
+        {
+          id: 15,
+          level: "B1",
+          category: "Tryb warunkowy",
+          type: "fill",
+          question: "Uzupełnij uprzejmą prośbę czasownikiem volere (chciałbym): «___ prenotare un tavolo.»",
+          hint: "Forma 1. osoby liczby pojedynczej w Condizionale Presente.",
+          answer: "vorrei",
+          rule: "W restauracji lub sklepie zamiast bezpośredniego «voglio» (chcę) używamy grzecznościowego «vorrei» (chciałbym/chciałabym)."
+        },
+        {
+          id: 16,
+          level: "B1",
+          category: "Tłumaczenie",
+          type: "translate",
+          question: "Przetłumacz na włoski: «Nie rozumiem»",
+          hint: "Czasownik capire (odmiana z -isc-).",
+          answer: "non capisco",
+          rule: "Czasownik «capire» należy do grupy z przyrostkiem -isc- w liczbie pojedynczej i 3. os. mn.: io capisco, tu capisci, lui capisce."
+        },
+        {
+          id: 17,
+          level: "B2",
+          category: "Congiuntivo",
+          type: "mcq",
+          question: "Wybierz poprawną formę: «Penso che lui ___ molto bravo.»",
+          hint: "Po wyrażeniu opinii «penso che» stosujemy tryb łączący.",
+          options: ["è", "sia", "fosse", "sarà"],
+          answer: "sia",
+          rule: "Po czasownikach wyrażających opinię, wątpliwość lub nadzieję (penso che, credo che, spero che) język włoski wymaga trybu «Congiuntivo». Dla essere w czasie teraźniejszym to «sia»."
+        },
+        {
+          id: 18,
+          level: "B2",
+          category: "Tłumaczenie",
+          type: "translate",
+          question: "Przetłumacz na włoski: «Mam nadzieję, że wszystko jest w porządku»",
+          hint: "Użyj «spero che» + «sia» (Congiuntivo).",
+          answer: "spero che tutto sia a posto",
+          accepted: ["spero che sia tutto a posto", "spero che tutto vada bene"],
+          rule: "Po «spero che» używamy Congiuntivo: «sia» (essere) albo «vada» (andare). Zwrot «a posto» oznacza „w porządku / na miejscu”."
+        }
+      ];
+
+      // Pula fraz do losowego generowania zadań z MyMemory API
+      const API_PHRASES = [
+        "Gdzie jest dworzec kolejowy?",
+        "Ile to kosztuje?",
+        "Mówię trochę po włosku",
+        "Rachunek, poproszę",
+        "Nie mam czasu",
+        "Czy możesz mówić wolniej?",
+        "Jutro pracuję",
+        "To bardzo smaczne",
+        "Zgubiłem się",
+        "Która jest godzina?"
+      ];
+
+      /* ==========================================
+         3. STAN APLIKACJI I ELEMENTY DOM
+      ========================================== */
+      let questions = shuffle(BASE_QUESTIONS.slice());
+      let currentIndex = 0;
+      let score = 0;
+      let streak = 0;
+      let selectedOption = null;
+      let answered = false;
+
+      const el = {
+        sourceBadge: document.getElementById("sourceBadge"),
+        sourceText: document.getElementById("sourceText"),
+        apiBtn: document.getElementById("apiBtn"),
+        scoreVal: document.getElementById("scoreVal"),
+        streakVal: document.getElementById("streakVal"),
+        counterVal: document.getElementById("counterVal"),
+        progressBar: document.getElementById("progressBar"),
+        levelTag: document.getElementById("levelTag"),
+        categoryTag: document.getElementById("categoryTag"),
+        typeTag: document.getElementById("typeTag"),
+        shuffleBtn: document.getElementById("shuffleBtn"),
+        questionText: document.getElementById("questionText"),
+        hintText: document.getElementById("hintText"),
+        optionsContainer: document.getElementById("optionsContainer"),
+        inputContainer: document.getElementById("inputContainer"),
+        answerInput: document.getElementById("answerInput"),
+        checkBtn: document.getElementById("checkBtn"),
+        retryBtn: document.getElementById("retryBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        feedback: document.getElementById("feedback"),
+        feedbackTitle: document.getElementById("feedbackTitle"),
+        feedbackBody: document.getElementById("feedbackBody"),
+        feedbackRule: document.getElementById("feedbackRule")
+      };
+
+      /* ==========================================
+         4. FUNKCJE POMOCNICZE (normalizacja, literówki)
+      ========================================== */
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function normalize(str) {
+        return String(str || "")
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .replace(/[.,!?]+$/g, "");
+      }
+
+      function stripAccents(str) {
+        return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function levenshtein(a, b) {
+        const dp = Array.from({ length: a.length + 1 }, () => []);
+        for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+        for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[a.length][b.length];
+      }
+
+      function typeLabel(type) {
+        if (type === "mcq") return "Wybór ABCD";
+        if (type === "fill") return "Uzupełnij lukę";
+        return "Tłumaczenie";
+      }
+
+      /* ==========================================
+         5. RENDEROWANIE ZADANIA
+      ========================================== */
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        answered = false;
+        selectedOption = null;
+
+        el.scoreVal.textContent = score;
+        el.streakVal.textContent = streak;
+        el.counterVal.textContent = (currentIndex + 1) + " / " + questions.length;
+        el.progressBar.style.width = ((currentIndex / questions.length) * 100) + "%";
+
+        el.levelTag.textContent = q.level;
+        el.categoryTag.textContent = q.category;
+        el.typeTag.textContent = typeLabel(q.type);
+        el.questionText.textContent = q.question;
+        el.hintText.textContent = q.hint ? "Podpowiedź: " + q.hint : "";
+
+        el.feedback.className = "feedback";
+        el.checkBtn.style.display = "inline-block";
+        el.retryBtn.style.display = "none";
+        el.nextBtn.style.display = "none";
+
+        if (q.type === "mcq") {
+          el.optionsContainer.style.display = "grid";
+          el.inputContainer.style.display = "none";
+          el.optionsContainer.innerHTML = "";
+          const keys = ["A", "B", "C", "D"];
+          q.options.forEach(function (opt, idx) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.value = opt;
+            btn.innerHTML = '<span class="option-key">' + keys[idx] + "</span><span>" + opt + "</span>";
+            btn.addEventListener("click", function () {
+              if (answered) return;
+              selectedOption = opt;
+              document.querySelectorAll(".option-btn").forEach(function (b) {
+                b.classList.remove("selected");
+              });
+              btn.classList.add("selected");
+            });
+            el.optionsContainer.appendChild(btn);
+          });
+        } else {
+          el.optionsContainer.style.display = "none";
+          el.inputContainer.style.display = "block";
+          el.answerInput.value = "";
+          el.answerInput.focus();
+        }
+      }
+
+      /* ==========================================
+         6. SPRAWDZANIE ODPOWIEDZI I DIAGNOZA BŁĘDÓW
+      ========================================== */
+      function showFeedback(kind, title, body, rule) {
+        el.feedback.className = "feedback show " + kind;
+        el.feedbackTitle.textContent = title;
+        el.feedbackBody.textContent = body;
+        el.feedbackRule.textContent = rule ? "Reguła: " + rule : "";
+      }
+
+      function checkAnswer() {
+        if (answered) return;
+        const q = questions[currentIndex];
+        let userRaw = q.type === "mcq" ? selectedOption : el.answerInput.value;
+
+        if (!userRaw || !userRaw.trim()) {
+          showFeedback("partial", "Brak odpowiedzi", "Wybierz opcję albo wpisz swoją odpowiedź przed sprawdzeniem.", "");
+          return;
+        }
+
+        answered = true;
+        const userNorm = normalize(userRaw);
+        const candidates = [q.answer].concat(q.accepted || []).map(normalize);
+
+        let status = "wrong";
+        let title = "Niepoprawna odpowiedź";
+        let body = "Poprawna forma to: «" + q.answer + "».";
+
+        if (candidates.indexOf(userNorm) !== -1) {
+          status = "correct";
+          title = "Świetnie! Poprawna odpowiedź.";
+          body = "Twoja odpowiedź «" + userRaw.trim() + "» jest bezbłędna.";
+          score += 10;
+          streak += 1;
+        } else if (candidates.some(function (c) { return stripAccents(c) === stripAccents(userNorm); })) {
+          status = "partial";
+          title = "Częściowo poprawna – uwaga na akcent!";
+          body = "Wpisałeś dobrze bez akcentu («" + userRaw.trim() + "»), ale poprawna pisownia to «" + q.answer + "».";
+          score += 5;
+          streak = 0;
+        } else if (q.type !== "mcq" && candidates.some(function (c) { return levenshtein(c, userNorm) <= 2 && c.length >= 4; })) {
+          status = "partial";
+          title = "Prawie dobrze – drobna literówka";
+          body = "Twoja odpowiedź «" + userRaw.trim() + "» jest bardzo bliska poprawnej formie: «" + q.answer + "».";
+          streak = 0;
+        } else {
+          streak = 0;
+        }
+
+        if (q.type === "mcq") {
+          document.querySelectorAll(".option-btn").forEach(function (btn) {
+            btn.disabled = true;
+            if (normalize(btn.dataset.value) === normalize(q.answer)) {
+              btn.classList.add("correct");
+            } else if (btn.dataset.value === selectedOption && status !== "correct") {
+              btn.classList.add("wrong");
+            }
+          });
+        }
+
+        el.scoreVal.textContent = score;
+        el.streakVal.textContent = streak;
+        el.checkBtn.style.display = "none";
+        if (status !== "correct") {
+          el.retryBtn.style.display = "inline-block";
+        }
+        el.nextBtn.style.display = "inline-block";
+        showFeedback(status, title, body, q.rule);
+      }
+
+      /* ==========================================
+         7. PRZYCISKI I SKRÓTY KLAWISZOWE
+      ========================================== */
+      el.checkBtn.addEventListener("click", checkAnswer);
+
+      el.retryBtn.addEventListener("click", function () {
+        answered = false;
+        selectedOption = null;
+        el.feedback.className = "feedback";
+        el.checkBtn.style.display = "inline-block";
+        el.retryBtn.style.display = "none";
+        el.nextBtn.style.display = "none";
+        document.querySelectorAll(".option-btn").forEach(function (btn) {
+          btn.disabled = false;
+          btn.classList.remove("selected", "correct", "wrong");
+        });
+        if (questions[currentIndex].type !== "mcq") {
+          el.answerInput.focus();
+        }
+      });
+
+      el.nextBtn.addEventListener("click", function () {
+        if (currentIndex + 1 < questions.length) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          el.progressBar.style.width = "100%";
+          el.questionText.textContent = "Sesja zakończona! Twój wynik: " + score + " pkt.";
+          el.hintText.textContent = "Kliknij „Od nowa”, aby wymieszać zadania i przejść kolejną rundę.";
+          el.optionsContainer.style.display = "none";
+          el.inputContainer.style.display = "none";
+          el.checkBtn.style.display = "none";
+          el.retryBtn.style.display = "none";
+          el.nextBtn.style.display = "none";
+          el.feedback.className = "feedback";
+        }
+      });
+
+      el.shuffleBtn.addEventListener("click", function () {
+        questions = shuffle(BASE_QUESTIONS.slice());
+        currentIndex = 0;
+        score = 0;
+        streak = 0;
+        el.sourceBadge.className = "badge offline";
+        el.sourceText.textContent = "Bank lokalny (" + questions.length + " zadań)";
+        renderQuestion();
+      });
+
+      document.querySelectorAll(".accent-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const ch = btn.dataset.char;
+          const start = el.answerInput.selectionStart;
+          const end = el.answerInput.selectionEnd;
+          const val = el.answerInput.value;
+          el.answerInput.value = val.slice(0, start) + ch + val.slice(end);
+          el.answerInput.focus();
+          el.answerInput.setSelectionRange(start + 1, start + 1);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          if (!answered) {
+            checkAnswer();
+          } else if (el.nextBtn.style.display !== "none") {
+            el.nextBtn.click();
+          }
+          return;
+        }
+        const q = questions[currentIndex];
+        if (q && q.type === "mcq" && !answered) {
+          const idx = ["a", "b", "c", "d"].indexOf(e.key.toLowerCase());
+          if (idx !== -1) {
+            const btns = el.optionsContainer.querySelectorAll(".option-btn");
+            if (btns[idx]) btns[idx].click();
+          }
+        }
+      });
+
+      /* ==========================================
+         8. OPCJONALNE POBIERANIE ZADANIA Z MYMEMORY API
+      ========================================== */
+      el.apiBtn.addEventListener("click", async function () {
+        const phrase = API_PHRASES[Math.floor(Math.random() * API_PHRASES.length)];
+        el.apiBtn.disabled = true;
+        el.apiBtn.textContent = "Łączenie...";
+        el.sourceText.textContent = "Łączenie z API...";
+
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(function () { controller.abort(); }, 4000);
+          const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(phrase) + "&langpair=pl|it";
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const translated = data && data.responseData && data.responseData.translatedText;
+          if (!translated) throw new Error("Brak tłumaczenia w odpowiedzi API");
+
+          const newQ = {
+            id: Date.now(),
+            level: "API",
+            category: "MyMemory Live",
+            type: "translate",
+            question: "Przetłumacz na włoski: «" + phrase + "»",
+            hint: "Zadanie wygenerowane na żywo z darmowego API MyMemory.",
+            answer: translated,
+            rule: "To tłumaczenie pochodzi bezpośrednio z publicznego API MyMemory (pl → it)."
+          };
+
+          questions.splice(currentIndex, 0, newQ);
+          el.sourceBadge.className = "badge online";
+          el.sourceText.textContent = "Online: MyMemory API";
+          renderQuestion();
+        } catch (err) {
+          el.sourceBadge.className = "badge offline";
+          el.sourceText.textContent = "Tryb offline (brak API)";
+          showFeedback("partial", "API niedostępne", "Nie udało się połączyć z MyMemory API – kontynuujesz na wbudowanym banku zadań.", "");
+        } finally {
+          el.apiBtn.disabled = false;
+          el.apiBtn.textContent = "Nowe z API";
+        }
+      });
+
+      /* START APLIKACJI */
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
