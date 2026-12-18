@@ -638,6 +638,7 @@
       lang: "it",
       level: "ALL",
       theme: "light",
+      autoApi: true,
       index: { it: 0, en: 0 },
       score: 0,
       streak: 0,
@@ -820,8 +821,10 @@
 
     async function fetchFromApi() {
       const btn = document.getElementById("fetchApiBtn");
+      const nextBtn = document.getElementById("nextBtn");
       const status = document.getElementById("apiStatus");
       btn.disabled = true;
+      nextBtn.disabled = true;
       status.textContent = "Pobieranie zadania z API...";
 
       const activeLevel = state.level === "ALL" ? (state.lang === "en" ? "B1" : "A2") : state.level;
@@ -867,6 +870,7 @@
             tip: `Źródło: Datamuse (${topic})${plTrans ? " + MyMemory" : ""}.`,
             source: "api"
           });
+          if (state.dynamicTasks.en.length > 30) state.dynamicTasks.en.shift();
 
           const filtered = getFilteredTasks();
           state.index.en = Math.max(0, filtered.length - 1);
@@ -911,6 +915,7 @@
             tip: usedLiveApi ? "Źródło: MyMemory API." : "Źródło: bank zapasowy IT (limit/brak odpowiedzi API).",
             source: "api"
           });
+          if (state.dynamicTasks.it.length > 30) state.dynamicTasks.it.shift();
 
           const filtered = getFilteredTasks();
           state.index.it = Math.max(0, filtered.length - 1);
@@ -924,7 +929,21 @@
         status.textContent = `Błąd API: ${err.message || "sprawdź konsolę"}`;
       } finally {
         btn.disabled = false;
+        nextBtn.disabled = false;
       }
+    }
+
+    async function goNext() {
+      const tasks = getFilteredTasks();
+      const isLast = state.index[state.lang] >= tasks.length - 1;
+
+      if (isLast && state.autoApi) {
+        await fetchFromApi();
+        return;
+      }
+
+      state.index[state.lang] = (state.index[state.lang] + 1) % tasks.length;
+      render();
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -945,11 +964,7 @@
 
     document.getElementById("checkBtn").onclick = checkAnswer;
     document.getElementById("fetchApiBtn").onclick = fetchFromApi;
-    document.getElementById("nextBtn").onclick = () => {
-      const tasks = getFilteredTasks();
-      state.index[state.lang] = (state.index[state.lang] + 1) % tasks.length;
-      render();
-    };
+    document.getElementById("nextBtn").onclick = goNext;
     document.getElementById("prevBtn").onclick = () => {
       const tasks = getFilteredTasks();
       state.index[state.lang] = (state.index[state.lang] - 1 + tasks.length) % tasks.length;
