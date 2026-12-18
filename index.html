@@ -14,27 +14,31 @@
       --line: #111827;
       --line-soft: #e5e7eb;
 
-      /* Domyślnie: Włoski (szmaragd + mandarynka) */
-      --primary: #059669;
-      --primary-dark: #047857;
-      --primary-soft: #d1fae5;
-      --secondary: #f97316;
-      --secondary-soft: #ffedd5;
+      --flag-1: #009246;
+      --flag-2: #ffffff;
+      --flag-3: #ce2b37;
+      --primary: #009246;
+      --primary-dark: #007337;
+      --primary-soft: #dcfce7;
+      --secondary: #ce2b37;
+      --secondary-soft: #fee2e2;
 
-      --ok: #059669;
-      --ok-bg: #d1fae5;
-      --warn: #d97706;
+      --ok: #009246;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
       --warn-bg: #fef3c7;
-      --err: #e11d48;
-      --err-bg: #ffe4e6;
+      --err: #ce2b37;
+      --err-bg: #fee2e2;
     }
 
     body[data-lang="en"] {
-      /* Angielski: kobalt + koral */
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --flag-1: #012169;
+      --flag-2: #ffffff;
+      --flag-3: #c8102e;
+      --primary: #012169;
+      --primary-dark: #001647;
       --primary-soft: #dbeafe;
-      --secondary: #f43f5e;
+      --secondary: #c8102e;
       --secondary-soft: #ffe4e6;
     }
 
@@ -47,27 +51,21 @@
       --line: #374151;
       --line-soft: #243044;
 
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --primary-soft: rgba(16, 185, 129, 0.18);
-      --secondary: #fb923c;
-      --secondary-soft: rgba(251, 146, 60, 0.18);
+      --primary-soft: rgba(0, 146, 70, 0.22);
+      --secondary-soft: rgba(206, 43, 55, 0.22);
 
       --ok: #34d399;
-      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-bg: rgba(0, 146, 70, 0.22);
       --warn: #fbbf24;
-      --warn-bg: rgba(251, 191, 36, 0.18);
+      --warn-bg: rgba(217, 119, 6, 0.22);
       --err: #fb7185;
-      --err-bg: rgba(244, 63, 94, 0.18);
+      --err-bg: rgba(200, 16, 46, 0.24);
     }
 
     [data-theme="dark"] body[data-lang="en"],
     body[data-lang="en"][data-theme="dark"] {
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --primary-soft: rgba(56, 189, 248, 0.18);
-      --secondary: #fb7185;
-      --secondary-soft: rgba(251, 113, 133, 0.18);
+      --primary-soft: rgba(56, 189, 248, 0.2);
+      --secondary-soft: rgba(200, 16, 46, 0.24);
     }
 
     * { box-sizing: border-box; }
@@ -95,15 +93,31 @@
     }
 
     .hero-strip {
-      background: var(--primary);
+      position: relative;
+      background: var(--flag-1);
       color: #ffffff;
-      padding: 22px 28px;
+      padding: 20px 28px 25px;
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
       align-items: center;
       justify-content: space-between;
       transition: background 0.2s ease;
+    }
+
+    .hero-strip::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: linear-gradient(
+        to right,
+        var(--flag-1) 0 33.33%,
+        var(--flag-2) 33.33% 66.66%,
+        var(--flag-3) 66.66% 100%
+      );
     }
 
     .brand-row {
@@ -115,15 +129,15 @@
     .lang-badge {
       width: 52px;
       height: 52px;
-      border-radius: 16px;
-      background: var(--secondary);
-      color: #ffffff;
-      border: 2px solid #ffffff;
+      border-radius: 14px;
+      background: var(--flag-2);
+      color: var(--flag-1);
+      border: 3px solid var(--flag-3);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 1.15rem;
-      letter-spacing: -0.04em;
+      font-size: 1.12rem;
+      letter-spacing: -0.03em;
     }
 
     .hero-strip h1 {
@@ -136,7 +150,7 @@
     .hero-strip p {
       margin: 3px 0 0;
       font-size: 0.88rem;
-      opacity: 0.92;
+      opacity: 0.94;
       font-weight: 500;
     }
 
@@ -149,26 +163,27 @@
 
     .lang-switch {
       display: inline-flex;
-      background: rgba(0, 0, 0, 0.18);
-      padding: 4px;
-      border-radius: 14px;
-      gap: 4px;
+      background: var(--flag-2);
+      border: 2px solid var(--line);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 3px;
     }
 
     .lang-btn {
       border: 0;
       background: transparent;
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 700;
+      color: #0f172a;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: #ffffff;
-      color: var(--ink);
+      background: var(--flag-3);
+      color: #ffffff;
     }
 
     select, .btn {
@@ -185,15 +200,17 @@
       transition: transform 0.08s ease, background 0.15s ease;
     }
 
-    .hero-strip select, .hero-strip .btn {
+    .hero-strip select,
+    .hero-strip .btn {
+      background: var(--flag-2);
+      color: #0f172a;
+      border: 2px solid var(--line);
       box-shadow: none;
-      border-color: rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      font-weight: 800;
     }
 
     .hero-strip select option {
-      color: #111827;
+      color: #0f172a;
       background: #ffffff;
     }
 
@@ -207,7 +224,7 @@
     }
 
     .btn-primary {
-      background: var(--secondary);
+      background: var(--flag-3);
       color: #ffffff;
       border-color: var(--line);
       padding: 12px 26px;
@@ -250,12 +267,16 @@
     }
 
     [data-theme="dark"] .tag {
-      color: var(--primary);
+      color: var(--ink);
     }
 
     .tag.warm {
       background: var(--secondary-soft);
       color: var(--secondary);
+    }
+
+    [data-theme="dark"] .tag.warm {
+      color: #fda4af;
     }
 
     .meters {
@@ -273,7 +294,7 @@
     }
 
     .meter strong {
-      color: var(--primary);
+      color: var(--flag-1);
     }
 
     .progress {
@@ -288,7 +309,7 @@
     .progress-bar {
       height: 100%;
       width: 6%;
-      background: var(--secondary);
+      background: var(--flag-3);
       transition: width 0.25s ease;
     }
 
@@ -312,7 +333,7 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--primary);
+      color: var(--flag-1);
     }
 
     .question {
@@ -338,7 +359,7 @@
     }
 
     .callout b {
-      color: var(--secondary);
+      color: var(--flag-3);
     }
 
     .options {
@@ -389,12 +410,12 @@
 
     .opt.selected {
       background: var(--primary-soft);
-      border-color: var(--primary);
+      border-color: var(--flag-1);
     }
 
     .opt.selected .opt-letter {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--flag-1);
+      border-color: var(--flag-1);
       color: #ffffff;
     }
 
@@ -435,7 +456,7 @@
     }
 
     input[type="text"]:focus {
-      border-color: var(--primary);
+      border-color: var(--flag-1);
     }
 
     .feedback {
