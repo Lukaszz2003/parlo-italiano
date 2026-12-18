@@ -6,83 +6,131 @@
   <title>ParloLingua — Włoski &amp; Angielski (A1–B2)</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --surface-2: #eef2f9;
-      --text: #141824;
-      --muted: #5a647a;
-      --border: #d9e0ee;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --muted: #5b677b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1d6feb;
+      --accent-hover: #1558c0;
+      --accent-soft: #eaf2ff;
       --ok: #15803d;
-      --ok-bg: rgba(21, 128, 61, 0.12);
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
       --warn: #b45309;
-      --warn-bg: rgba(180, 83, 9, 0.12);
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
       --err: #b91c1c;
-      --err-bg: rgba(185, 28, 28, 0.12);
-      --shadow: 0 10px 30px rgba(20, 24, 36, 0.08);
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.07);
     }
 
     [data-theme="dark"] {
-      --bg: #0e131f;
-      --surface: #161d2e;
-      --surface-2: #1f2940;
-      --text: #edf2ff;
-      --muted: #9aa7c4;
-      --border: #2a3652;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.16);
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-2: #19243a;
+      --surface-hover: #21304d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #25344f;
+      --border-strong: #334669;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.18);
       --ok: #4ade80;
       --ok-bg: rgba(74, 222, 128, 0.14);
+      --ok-border: rgba(74, 222, 128, 0.4);
       --warn: #fbbf24;
       --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.4);
       --err: #f87171;
       --err-bg: rgba(248, 113, 113, 0.14);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --err-border: rgba(248, 113, 113, 0.4);
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .app {
-      max-width: 820px;
-      margin: 0 auto;
+      width: min(820px, 100%);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
       overflow: hidden;
+    }
+
+    .top-progress {
+      height: 7px;
+      background: var(--border);
+      width: 100%;
+    }
+
+    .top-progress-fill {
+      height: 100%;
+      width: 6%;
+      background: var(--accent);
+      transition: width 0.28s ease;
     }
 
     header {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 22px;
+      padding: 20px 28px;
       border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.04em;
+      border: 1px solid var(--border);
     }
 
     .brand h1 {
       margin: 0;
       font-size: 1.25rem;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: -0.025em;
     }
 
     .brand p {
       margin: 2px 0 0;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -95,104 +143,199 @@
 
     .lang-switch {
       display: inline-flex;
+      padding: 3px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface);
+      border-radius: 12px;
+      background: var(--surface-2);
+      gap: 3px;
     }
 
     .lang-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 8px 12px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    select, button {
-      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+    select, button.ghost-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+    select:hover, button.ghost-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--muted);
     }
 
     main {
-      padding: 22px;
+      padding: 24px 28px 26px;
     }
 
-    .meta-bar {
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
-    .pill {
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 600;
     }
 
-    .card {
+    .badge.muted {
+      background: var(--surface-2);
+      color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      background: var(--surface);
+      font-weight: 600;
     }
 
-    .prompt {
-      font-size: 1.15rem;
+    .stats {
+      display: flex;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .stat-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
       font-weight: 600;
+    }
+
+    .stat-chip strong {
+      color: var(--text);
+    }
+
+    .lesson-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface-2);
+      padding: 26px;
+    }
+
+    .lesson-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent);
       margin: 0 0 8px;
     }
 
-    .hint {
-      font-size: 0.9rem;
+    .prompt {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .tip-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--muted);
-      margin: 0 0 16px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .tip-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 13px;
       text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-weight: 500;
+      padding: 15px 16px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-bottom-width: 3px;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .option-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1.5px;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .option-btn.selected {
@@ -200,104 +343,250 @@
       background: var(--accent-soft);
     }
 
+    .option-btn.selected .option-key {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+    }
+
     input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      padding: 15px 17px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 1.02rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
     .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.93rem;
-      line-height: 1.45;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
       display: none;
     }
 
     .feedback.show { display: block; }
-    .feedback.ok { background: var(--ok-bg); color: var(--ok); }
-    .feedback.warn { background: var(--warn-bg); color: var(--warn); }
-    .feedback.err { background: var(--err-bg); color: var(--err); }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .feedback.err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 12px;
+      align-items: center;
       justify-content: space-between;
+      margin-top: 22px;
     }
 
-    .actions-left, .actions-right {
+    .actions-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .status-note {
-      margin-top: 14px;
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-bottom: 3px solid var(--accent-hover);
+      border-radius: 13px;
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button.primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      header, main {
+        padding: 18px;
+      }
+
+      .lesson-card {
+        padding: 20px;
+      }
+
+      .prompt {
+        font-size: 1.2rem;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions-group {
+        width: 100%;
+      }
+
+      .actions-group > button {
+        flex: 1;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app">
+    <div class="top-progress" aria-hidden="true">
+      <div class="top-progress-fill" id="progressFill"></div>
+    </div>
+
     <header>
       <div class="brand">
-        <h1 id="appTitle">ParloItaliano</h1>
-        <p id="appSubtitle">A1–B2 • Bank zadań + API (MyMemory &amp; Datamuse)</p>
+        <div class="brand-mark" id="brandMark">IT</div>
+        <div>
+          <h1 id="appTitle">ParloItaliano</h1>
+          <p id="appSubtitle">A1–B2 • Bank zadań + API</p>
+        </div>
       </div>
+
       <div class="controls">
         <div class="lang-switch" role="group" aria-label="Wybór języka">
-          <button type="button" class="lang-btn active" data-lang="it">🇮🇹 Włoski</button>
-          <button type="button" class="lang-btn" data-lang="en">🇬🇧 Angielski</button>
+          <button type="button" class="lang-btn active" data-lang="it">Włoski</button>
+          <button type="button" class="lang-btn" data-lang="en">Angielski</button>
         </div>
         <select id="levelFilter" aria-label="Poziom">
-          <option value="ALL">Wszystkie (A1–B2)</option>
+          <option value="ALL">A1–B2</option>
           <option value="A1">A1</option>
           <option value="A2">A2</option>
           <option value="B1">B1</option>
           <option value="B2">B2</option>
         </select>
-        <button type="button" id="themeBtn">Motyw</button>
+        <button type="button" class="ghost-btn" id="themeBtn">Ciemny</button>
       </div>
     </header>
 
     <main>
-      <div class="meta-bar">
-        <span class="pill" id="taskMeta">Zadanie 1 / 18 • A1</span>
-        <span id="scoreMeta">Punkty: 0 | Seria: 0</span>
+      <div class="meta-row">
+        <div class="badges">
+          <span class="badge" id="taskMeta">Zadanie 1 / 18</span>
+          <span class="badge muted" id="levelBadge">Poziom A1</span>
+        </div>
+        <div class="stats" id="scoreMeta">
+          <span class="stat-chip">Punkty: <strong>0</strong></span>
+          <span class="stat-chip">Seria: <strong>0</strong></span>
+        </div>
       </div>
 
-      <div class="card">
-        <p class="prompt" id="promptText">Ładowanie zadania...</p>
-        <p class="hint" id="hintText"></p>
+      <section class="lesson-card">
+        <p class="lesson-kicker" id="typeLabel">Wybór odpowiedzi</p>
+        <h2 class="prompt" id="promptText">Ładowanie zadania...</h2>
+        <div class="tip-box" id="tipBox">
+          <span class="tip-tag">Wskazówka</span>
+          <span id="hintText"></span>
+        </div>
+
         <div id="answerArea"></div>
         <div class="feedback" id="feedbackBox"></div>
-      </div>
+      </section>
 
       <div class="actions">
-        <div class="actions-left">
-          <button type="button" id="fetchApiBtn">Pobierz z API</button>
-          <button type="button" id="prevBtn">Poprzednie</button>
+        <div class="actions-group">
+          <button type="button" class="ghost-btn" id="fetchApiBtn">Nowe z API</button>
+          <button type="button" class="ghost-btn" id="prevBtn">Poprzednie</button>
         </div>
-        <div class="actions-right">
+        <div class="actions-group">
+          <button type="button" class="ghost-btn" id="nextBtn">Następne</button>
           <button type="button" class="primary" id="checkBtn">Sprawdź</button>
-          <button type="button" id="nextBtn">Następne</button>
         </div>
       </div>
 
-      <div class="status-note" id="apiStatus">Tryb: bank lokalny (automatyczny fallback offline).</div>
+      <div class="footer-bar">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="apiStatus">Bank lokalny (fallback offline)</span>
+        </span>
+        <span>Enter — sprawdź odpowiedź</span>
+      </div>
     </main>
   </div>
 
   <script>
     const STORAGE_KEY = "parlo_lingua_state_v1";
+    const OPTION_KEYS = ["A", "B", "C", "D"];
 
     const BANKS = {
       it: [
@@ -391,13 +680,26 @@
       document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Jasny" : "Ciemny";
     }
 
+    function updateScore() {
+      document.getElementById("scoreMeta").innerHTML =
+        `<span class="stat-chip">Punkty: <strong>${state.score}</strong></span>` +
+        `<span class="stat-chip">Seria: <strong>${state.streak}</strong></span>`;
+    }
+
+    function getTypeLabel(type) {
+      if (type === "mcq") return "Wybór odpowiedzi";
+      if (type === "gap") return "Uzupełnij lukę";
+      return "Tłumaczenie";
+    }
+
     function render() {
       applyTheme();
       const isEn = state.lang === "en";
+      document.getElementById("brandMark").textContent = isEn ? "EN" : "IT";
       document.getElementById("appTitle").textContent = isEn ? "ParloInglese" : "ParloItaliano";
       document.getElementById("appSubtitle").textContent = isEn
-        ? "A1–B2 • Bank zadań + API (Datamuse & MyMemory)"
-        : "A1–B2 • Bank zadań + API (MyMemory & Datamuse)";
+        ? "A1–B2 • Bank zadań + Datamuse & MyMemory"
+        : "A1–B2 • Bank zadań + MyMemory & Datamuse";
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === state.lang);
@@ -409,11 +711,21 @@
       const task = tasks[state.index[state.lang]];
       state.selectedMcq = null;
 
-      document.getElementById("taskMeta").textContent =
-        `Zadanie ${state.index[state.lang] + 1} / ${tasks.length} • ${task.level}${task.source ? " • API" : ""}`;
-      document.getElementById("scoreMeta").textContent = `Punkty: ${state.score} | Seria: ${state.streak}`;
+      document.getElementById("taskMeta").textContent = `Zadanie ${state.index[state.lang] + 1} / ${tasks.length}`;
+      document.getElementById("levelBadge").textContent = `Poziom ${task.level}${task.source ? " • API" : ""}`;
+      document.getElementById("progressFill").style.width = `${((state.index[state.lang] + 1) / tasks.length) * 100}%`;
+      updateScore();
+
+      document.getElementById("typeLabel").textContent = getTypeLabel(task.type);
       document.getElementById("promptText").textContent = task.prompt;
-      document.getElementById("hintText").textContent = task.tip ? `Wskazówka: ${task.tip}` : "";
+
+      const tipBox = document.getElementById("tipBox");
+      if (task.tip) {
+        tipBox.style.display = "flex";
+        document.getElementById("hintText").textContent = task.tip;
+      } else {
+        tipBox.style.display = "none";
+      }
 
       const area = document.getElementById("answerArea");
       area.innerHTML = "";
@@ -421,13 +733,16 @@
       if (task.type === "mcq") {
         const grid = document.createElement("div");
         grid.className = "options";
-        task.options.forEach((opt) => {
+        task.options.forEach((opt, i) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "option-btn";
-          btn.textContent = opt;
+          btn.dataset.value = opt;
+          btn.innerHTML = `<span class="option-key">${OPTION_KEYS[i] || i + 1}</span><span>${opt}</span>`;
           btn.onclick = () => {
-            grid.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+            grid.querySelectorAll(".option-btn").forEach((b) => {
+              b.classList.remove("selected", "correct", "wrong");
+            });
             btn.classList.add("selected");
             state.selectedMcq = opt;
           };
@@ -475,6 +790,18 @@
       const normUser = normalizeText(userAns, state.lang);
       const normExpected = normalizeText(task.answer, state.lang);
 
+      if (task.type === "mcq") {
+        document.querySelectorAll(".option-btn").forEach((btn) => {
+          const val = normalizeText(btn.dataset.value, state.lang);
+          btn.classList.remove("correct", "wrong");
+          if (val === normExpected) {
+            btn.classList.add("correct");
+          } else if (val === normUser && val !== normExpected) {
+            btn.classList.add("wrong");
+          }
+        });
+      }
+
       if (normUser === normExpected) {
         state.score += 10;
         state.streak += 1;
@@ -490,7 +817,7 @@
         fb.textContent = `Niepoprawnie. Poprawna odpowiedź: ${task.answer}`;
       }
 
-      document.getElementById("scoreMeta").textContent = `Punkty: ${state.score} | Seria: ${state.streak}`;
+      updateScore();
       saveState();
     }
 
@@ -530,7 +857,7 @@
           state.dynamicTasks.en.push(task);
           const filtered = getFilteredTasks();
           state.index.en = filtered.length - 1;
-          status.textContent = `Pobrano nowe zadanie EN z API (słowo: ${target}).`;
+          status.textContent = `Pobrano zadanie EN z API (${target})`;
           render();
         } else {
           const phrases = [
@@ -555,11 +882,11 @@
           state.dynamicTasks.it.push(task);
           const filtered = getFilteredTasks();
           state.index.it = filtered.length - 1;
-          status.textContent = "Pobrano nowe zadanie IT z MyMemory API.";
+          status.textContent = "Pobrano zadanie IT z MyMemory API";
           render();
         }
       } catch (_) {
-        status.textContent = "API niedostępne — użyto lokalnego fallbacku offline.";
+        status.textContent = "API niedostępne — fallback offline";
       } finally {
         btn.disabled = false;
       }
