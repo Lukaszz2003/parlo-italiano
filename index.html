@@ -824,60 +824,104 @@
       btn.disabled = true;
       status.textContent = "Pobieranie zadania z API...";
 
+      const activeLevel = state.level === "ALL" ? (state.lang === "en" ? "B1" : "A2") : state.level;
+
       try {
         if (state.lang === "en") {
-          const topics = ["travel", "work", "habit", "decision", "negotiation"];
+          const topics = ["travel", "work", "habit", "decision", "negotiation", "weather", "health", "finance"];
           const topic = topics[Math.floor(Math.random() * topics.length)];
-          const dmRes = await fetch(`https://api.datamuse.com/words?rel_trg=${encodeURIComponent(topic)}&max=12`);
-          if (!dmRes.ok) throw new Error("Datamuse HTTP error");
-          const words = (await dmRes.json()).map((w) => w.word).filter((w) => /^[a-z]+$/i.test(w));
-          const target = words[Math.floor(Math.random() * words.length)] || "schedule";
+          const dmRes = await fetch(`https://api.datamuse.com/words?rel_trg=${encodeURIComponent(topic)}&max=20`);
+          if (!dmRes.ok) throw new Error(`Datamuse HTTP ${dmRes.status}`);
+
+          const rawWords = await dmRes.json();
+          const existingAnswers = new Set(
+            [...BANKS.en, ...state.dynamicTasks.en].map((t) => normalizeText(t.answer, "en"))
+          );
+          const words = rawWords
+            .map((w) => w.word)
+            .filter((w) => /^[a-z]{3,}$/i.test(w));
+
+          const candidates = words.filter((w) => !existingAnswers.has(normalizeText(w, "en")));
+          const pool = candidates.length ? candidates : words;
+          const target = pool[Math.floor(Math.random() * pool.length)] || `schedule_${Date.now().toString().slice(-3)}`;
 
           const mmRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(target)}&langpair=en|pl`);
           const mmData = mmRes.ok ? await mmRes.json() : null;
-          const plTrans = mmData?.responseData?.translatedText || target;
+          const plTrans = mmData?.responseStatus === 200 ? mmData?.responseData?.translatedText : null;
 
-          const distractors = words.filter((w) => w !== target).slice(0, 3);
-          while (distractors.length < 3) distractors.push("airport", "meeting", "receipt");
+          const distractors = words.filter((w) => normalizeText(w, "en") !== normalizeText(target, "en")).slice(0, 3);
+          for (const fallbackWord of ["airport", "meeting", "receipt", "deadline"]) {
+            if (distractors.length >= 3) break;
+            if (!distractors.includes(fallbackWord) && fallbackWord !== target) distractors.push(fallbackWord);
+          }
 
-          const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+          const options = [target, ...distractors.slice(0, 3)].sort(() => Math.random() - 0.5);
           state.dynamicTasks.en.push({
-            level: state.level === "ALL" ? "B1" : state.level,
+            level: activeLevel,
             type: "mcq",
-            prompt: `Wybierz angielskie słowo powiązane z tematem "${topic}" (tłumaczenie: "${plTrans}"):`,
+            prompt: plTrans
+              ? `Wybierz angielskie słowo powiązane z tematem "${topic}" (tłumaczenie: "${plTrans}"):`
+              : `Wybierz angielskie słowo powiązane z tematem "${topic}" (API tłumaczeń chwilowo bez wyniku):`,
             options,
             answer: target,
-            tip: `Źródło: Datamuse + MyMemory (${topic}).`,
+            tip: `Źródło: Datamuse (${topic})${plTrans ? " + MyMemory" : ""}.`,
             source: "api"
           });
-          state.index.en = getFilteredTasks().length - 1;
-          status.textContent = `Pobrano zadanie EN z API (${target})`;
+
+          const filtered = getFilteredTasks();
+          state.index.en = Math.max(0, filtered.length - 1);
+          status.textContent = `Dodano zadanie EN z API (${target}) • ${activeLevel}`;
           render();
         } else {
           const phrases = [
             { pl: "Gdzie jest apteka?", it: "Dov'è la farmacia?" },
             { pl: "Chciałbym zarezerwować stolik.", it: "Vorrei prenotare un tavolo." },
-            { pl: "Czy mogę zapłacić kartą?", it: "Posso pagare con carta?" }
+            { pl: "Czy mogę zapłacić kartą?", it: "Posso pagare con carta?" },
+            { pl: "O której odjeżdża pociąg?", it: "A che ora parte il treno?" },
+            { pl: "Poproszę rachunek.", it: "Il conto, per favore." },
+            { pl: "Nie rozumiem tego pytania.", it: "Non capisco questa domanda." }
           ];
-          const sample = phrases[Math.floor(Math.random() * phrases.length)];
-          const mmRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(sample.pl)}&langpair=pl|it`);
-          const mmData = mmRes.ok ? await mmRes.json() : null;
-          const apiIt = mmData?.responseData?.translatedText || sample.it;
+          const usedPrompts = new Set([...BANKS.it, ...state.dynamicTasks.it].map((t) => t.prompt));
+          const freshPhrases = phrases.filter((p) => !usedPrompts.has(`Przetłumacz na włoski: "${p.pl}"`));
+          const sample = (freshPhrases.length ? freshPhrases : phrases)[
+            Math.floor(Math.random() * (freshPhrases.length ? freshPhrases.length : phrases.length))
+          ];
+
+          let apiIt = sample.it;
+          let usedLiveApi = false;
+          try {
+            const mmRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(sample.pl)}&langpair=pl|it`);
+            if (mmRes.ok) {
+              const mmData = await mmRes.json();
+              const translated = mmData?.responseData?.translatedText;
+              if (mmData?.responseStatus === 200 && translated && !/MYMEMORY WARNING/i.test(translated)) {
+                apiIt = translated;
+                usedLiveApi = true;
+              }
+            }
+          } catch (err) {
+            console.warn("MyMemory IT fallback:", err);
+          }
 
           state.dynamicTasks.it.push({
-            level: state.level === "ALL" ? "A2" : state.level,
+            level: activeLevel,
             type: "translate",
             prompt: `Przetłumacz na włoski: "${sample.pl}"`,
             answer: apiIt,
-            tip: "Źródło: MyMemory API (fallback lokalny aktywny).",
+            tip: usedLiveApi ? "Źródło: MyMemory API." : "Źródło: bank zapasowy IT (limit/brak odpowiedzi API).",
             source: "api"
           });
-          state.index.it = getFilteredTasks().length - 1;
-          status.textContent = "Pobrano zadanie IT z MyMemory API";
+
+          const filtered = getFilteredTasks();
+          state.index.it = Math.max(0, filtered.length - 1);
+          status.textContent = usedLiveApi
+            ? `Dodano zadanie IT z MyMemory API • ${activeLevel}`
+            : `Dodano zadanie IT (fallback — MyMemory ograniczył odpowiedź) • ${activeLevel}`;
           render();
         }
-      } catch (_) {
-        status.textContent = "API niedostępne — fallback offline";
+      } catch (err) {
+        console.error("fetchFromApi error:", err);
+        status.textContent = `Błąd API: ${err.message || "sprawdź konsolę"}`;
       } finally {
         btn.disabled = false;
       }
